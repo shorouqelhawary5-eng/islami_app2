@@ -11,9 +11,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:islami_app/main.dart';
 
 void main() {
-  testWidgets('Onboarding next and finish buttons work',
-      (WidgetTester tester) async {
-    await tester.pumpWidget(const IslamiApp());
+  testWidgets('Onboarding next and finish buttons work', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const IslamiApp(showOnboarding: true));
 
     expect(find.text('Next'), findsOneWidget);
     expect(find.text('Finish'), findsNothing);

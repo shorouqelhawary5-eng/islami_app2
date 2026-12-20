@@ -2,6 +2,8 @@ import 'package:dots_indicator/dots_indicator.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:islami_app/core/assets_manager.dart';
 import 'package:islami_app/core/colors_manager.dart';
+import 'package:islami_app/core/prefs_manager/prefs_manager.dart';
+import 'package:islami_app/feature/home/home_screen/home_screen.dart';
 import 'package:islami_app/models/onboarding_model/onboarding_model.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -33,9 +35,13 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
     );
   }
 
-  void _finishOnboarding() {
+  Future<void> _finishOnboarding() async {
+    await PrefsManager.setOnboardingSeen();
+
+    if (!mounted) return;
+
     Navigator.of(context).pushAndRemoveUntil(
-      MaterialPageRoute(builder: (_) => const _HomeScreen()),
+      MaterialPageRoute(builder: (_) => const HomeScreen()),
       (route) => false,
     );
   }
@@ -156,27 +162,6 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
               ],
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _HomeScreen extends StatelessWidget {
-  const _HomeScreen();
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: ColorsManager.black,
-      body: const Center(
-        child: Text(
-          'Islami',
-          style: TextStyle(
-            color: ColorsManager.gold,
-            fontSize: 32,
-            fontWeight: FontWeight.w700,
-          ),
         ),
       ),
     );
