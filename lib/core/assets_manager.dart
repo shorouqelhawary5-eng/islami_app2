@@ -1,0 +1,25 @@
+class ImageManager{
+static const String imageHeader = 'assets/images/header.png';
+
+static const String onBoarding_1 = 'assets/images/onbording_1.png';
+static const String onBoarding_2 = 'assets/images/onbording_2.png';
+static const String onBoarding_3 = 'assets/images/onbording_3.png';
+static const String onBoarding_4 = 'assets/images/onbording_4.png';
+static const String onBoarding_5 = 'assets/images/onbording_5.png';  // static const String imageMostRecent = 'assets/images/img_most_recent.png';
+  // static const String imageSuraNumberFrame =
+  //     'assets/images/img_sur_number_frame.png';
+
+  // static const String quranIconGold = 'assets/images/quran-svgrepo-com 1.png';
+  // static const String imgRightCorner = 'assets/images/img_right_corner.png';
+  // static const String imgLeftCorner = 'assets/images/img_left_corner.png';
+  // static const String imgBottomDecoration =
+  //     'assets/images/img_bottom_decoration.png';
+  // static const String backGround = 'assets/images/Background.png';
+  // static const String mosque = 'assets/images/Mosque-02 2.png';
+  // static const String leftCornerBlack = 'assets/images/left_corner.png';
+  // static const String rightCornerBlack = 'assets/images/right_corner.png';
+  // static const String sebhaBackground =
+  //     'assets/images/Background_sebhaScreen.png';
+  // static const String sebhaHeader = 'assets/images/sebha_head.png';
+  // static const String sebhaBody = 'assets/images/SebhaBody.png';
+  }
