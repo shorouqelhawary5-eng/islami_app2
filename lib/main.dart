@@ -29,7 +29,8 @@ class IslamiApp extends StatelessWidget {
       splitScreenMode: true,
       builder: (context, child) {
         return MaterialApp(
-          home: showOnboarding ? const OnBoardingScreen() : const HomeScreen(),
+          debugShowCheckedModeBanner: false,
+          home: showOnboarding ? const OnBoardingScreen() : HomeScreen(),
         );
       },
     );
