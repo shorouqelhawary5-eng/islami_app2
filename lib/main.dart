@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 void main() async {
   final widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
+  await PrefsManager.init();
 
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
   final bool seen = await PrefsManager.isOnboarding();
