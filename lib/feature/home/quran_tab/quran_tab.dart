@@ -4,10 +4,18 @@ import 'package:islami_app/core/colors_manager.dart';
 import 'package:islami_app/feature/home/quran_tab/widget/most_recently_list.dart';
 import 'package:islami_app/feature/home/quran_tab/widget/sura_list_item.dart';
 import 'package:islami_app/feature/home/quran_tab/widget/sura_search_field%20.dart';
+import 'package:islami_app/models/sura_model/sura_model.dart';
 import 'package:material_ui/material_ui.dart';
 
-class QuranTab extends StatelessWidget {
+class QuranTab extends StatefulWidget {
   const QuranTab({super.key});
+
+  @override
+  State<QuranTab> createState() => _QuranTabState();
+}
+
+class _QuranTabState extends State<QuranTab> {
+  List<SuraModel> filteredSurasList = SuraModel.surasList;
 
   @override
   Widget build(BuildContext context) {
@@ -20,8 +28,11 @@ class QuranTab extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Image.asset(ImageManager.imageHeader),
-
-                const SuraSearchField(),
+                SuraSearchField(
+                  onChanged: (searchKey) {
+                    fillteredSurasList(searchKey);
+                  },
+                ),
                 SizedBox(height: 20.h),
 
                 const Text(
@@ -44,6 +55,7 @@ class QuranTab extends StatelessWidget {
                     scrollDirection: Axis.horizontal,
                   ),
                 ),
+                SizedBox(height: 15.h),
 
                 Text(
                   "Sura List",
@@ -59,23 +71,25 @@ class QuranTab extends StatelessWidget {
           ),
 
           SliverList.separated(
-            itemBuilder: (context, index) => SuraListItem(),
+            itemCount: filteredSurasList.length,
+            itemBuilder: (context, index) =>
+                SuraListItem(sura: filteredSurasList[index]),
             separatorBuilder: (context, index) =>
                 Divider(color: ColorsManager.white, thickness: 1.h),
           ),
         ],
       ),
-
-      //       ListView.separated(
-      //         shrinkWrap: true,
-      //         itemCount: 114,
-      //         itemBuilder: (context, index) => SuraListItem(),
-      //         separatorBuilder: (context, index) =>
-      //             Divider(color: ColorsManager.white, thickness: 1.h),
-      //       ),
-      //     ],
-      //   ),
-      // ),
     );
+  }
+
+  void fillteredSurasList(String searchKey) {
+    setState(() {});
+    filteredSurasList = SuraModel.surasList
+        .where(
+          (sura) =>
+              sura.suraNameEn.toLowerCase().contains(searchKey.toLowerCase()) ||
+              sura.suraNameAr.contains(searchKey),
+        )
+        .toList();
   }
 }

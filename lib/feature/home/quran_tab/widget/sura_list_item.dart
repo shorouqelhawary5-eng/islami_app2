@@ -2,9 +2,11 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:islami_app/core/assets_manager.dart';
 import 'package:islami_app/core/colors_manager.dart';
+import 'package:islami_app/models/sura_model/sura_model.dart';
 
 class SuraListItem extends StatelessWidget {
-  const SuraListItem({super.key});
+  const SuraListItem({super.key, required this.sura});
+  final SuraModel sura;
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +17,7 @@ class SuraListItem extends StatelessWidget {
           children: [
             Image.asset(ImageManager.imageSuraNumberFrame),
             Text(
-              "1",
+              sura.index.toString(),
               style: TextStyle(
                 fontSize: 20.sp,
                 fontWeight: FontWeight.w700,
@@ -28,7 +30,7 @@ class SuraListItem extends StatelessWidget {
         Column(
           children: [
             Text(
-              "Al-Fatiha",
+              sura.suraNameEn,
               style: TextStyle(
                 fontSize: 24.sp,
                 fontWeight: FontWeight.w700,
@@ -38,7 +40,7 @@ class SuraListItem extends StatelessWidget {
             SizedBox(height: 4.h),
 
             Text(
-              "verses 7",
+              "verses ${sura.verse}",
               style: TextStyle(
                 fontSize: 16.sp,
                 fontWeight: FontWeight.w700,
@@ -50,7 +52,7 @@ class SuraListItem extends StatelessWidget {
         Spacer(),
 
         Text(
-          "الفاتحة",
+          sura.suraNameAr,
           style: TextStyle(
             fontSize: 24.sp,
             fontWeight: FontWeight.w700,
