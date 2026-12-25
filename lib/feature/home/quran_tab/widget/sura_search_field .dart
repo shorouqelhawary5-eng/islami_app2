@@ -12,8 +12,6 @@ class SuraSearchField extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        // ignore: deprecated_member_use
-        color: Colors.black.withOpacity(0.6),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: ColorsManager.gold, width: 1),
       ),
