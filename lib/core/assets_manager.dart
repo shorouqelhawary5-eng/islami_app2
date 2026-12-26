@@ -23,9 +23,9 @@ class ImageManager {
   static const String imgBottomDecoration =
       'assets/images/img_bottom_decoration.png';
   // static const String backGround = 'assets/images/Background.png';
-  // static const String mosque = 'assets/images/Mosque-02 2.png';
-  // static const String leftCornerBlack = 'assets/images/left_corner.png';
-  // static const String rightCornerBlack = 'assets/images/right_corner.png';
+  static const String mosque = 'assets/images/Mosque-02 2.png';
+  static const String leftCornerBlack = 'assets/images/left_corner.png';
+  static const String rightCornerBlack = 'assets/images/right_corner.png';
   // static const String sebhaBackground =
   //     'assets/images/Background_sebhaScreen.png';
   // static const String sebhaHeader = 'assets/images/sebha_head.png';
