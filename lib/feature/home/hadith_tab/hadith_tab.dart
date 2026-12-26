@@ -38,7 +38,7 @@ class _HadithTabState extends State<HadithTab> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: REdgeInsets.only(top: 30),
+      padding: REdgeInsets.only(top: 20, bottom: 10),
       child: Column(
         children: [
           Image.asset(ImageManager.imageHeader),
