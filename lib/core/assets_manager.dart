@@ -29,4 +29,5 @@ class ImageManager {
   static const String sebhaBackground = 'assets/images/ssebha_bg.png';
   static const String sebhaHeader = 'assets/images/Mask group.png';
   static const String sebhaBody = 'assets/images/SebhaBody 1.png';
+  static const String radioBackground = 'assets/images/radio_bg.png';
 }
