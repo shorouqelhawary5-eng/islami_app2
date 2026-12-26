@@ -1,4 +1,3 @@
-// ignore: file_names
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:islami_app/core/colors_manager.dart';
 import 'package:material_ui/material_ui.dart';
