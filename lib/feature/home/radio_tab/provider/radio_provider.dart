@@ -1,13 +1,26 @@
+import 'dart:developer';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:islami_app/core/apis/api_manager.dart';
 import 'package:islami_app/core/colors_manager.dart';
+import 'package:islami_app/models/radio_models/radio_model.dart';
+import 'package:islami_app/models/radio_models/reciters_model.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum RadioTabState { radio, reciters }
+
+enum RadioState { initial, loading, success, failure }
+
+enum RecitersState { initial, loading, success, failure }
 
 class RadioProvider extends ChangeNotifier {
   RadioTabState _selectedTab = RadioTabState.radio;
 
   RadioTabState get getSelectedTab => _selectedTab;
+
+  RadioProvider() {
+    getRadios();
+  }
 
   void getSelectTab(RadioTabState tab) {
     _selectedTab = tab;
@@ -20,5 +33,39 @@ class RadioProvider extends ChangeNotifier {
       fontWeight: FontWeight.w700,
       color: _selectedTab == tab ? ColorsManager.black : ColorsManager.white,
     );
+  }
+
+  List<Radios?>? radios = [];
+  RadioState radioState = RadioState.initial;
+  Future<void> getRadios() async {
+    radioState = RadioState.loading;
+    notifyListeners();
+    try {
+      final result = await ApiManager.getRadio();
+      radios = result.radios;
+      radioState = RadioState.success;
+      notifyListeners();
+    } catch (expection) {
+      log(expection.toString());
+      radioState = RadioState.failure;
+      notifyListeners();
+    }
+  }
+
+  List<Reciters?>? reciters = [];
+  RecitersState recitersState = RecitersState.initial;
+  Future<void> getReciters() async {
+    recitersState = RecitersState.loading;
+    notifyListeners();
+    try {
+      final result = await ApiManager.getReciters();
+      reciters = result.reciters;
+      recitersState = RecitersState.success;
+      notifyListeners();
+    } catch (expection) {
+      log(expection.toString());
+      recitersState = RecitersState.failure;
+      notifyListeners();
+    }
   }
 }
