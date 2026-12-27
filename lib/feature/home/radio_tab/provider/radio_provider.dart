@@ -5,6 +5,7 @@ import 'package:islami_app/core/apis/api_manager.dart';
 import 'package:islami_app/core/colors_manager.dart';
 import 'package:islami_app/models/radio_models/radio_model.dart';
 import 'package:islami_app/models/radio_models/reciters_model.dart';
+import 'package:just_audio/just_audio.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum RadioTabState { radio, reciters }
@@ -17,6 +18,8 @@ class RadioProvider extends ChangeNotifier {
   RadioTabState _selectedTab = RadioTabState.radio;
 
   RadioTabState get getSelectedTab => _selectedTab;
+
+  final AudioPlayer _player = AudioPlayer();
 
   RadioProvider() {
     getRadios();
@@ -67,5 +70,39 @@ class RadioProvider extends ChangeNotifier {
       recitersState = RecitersState.failure;
       notifyListeners();
     }
+  }
+
+  Radios? selectsRadio;
+  Future<void> playRadio(Radios radio) async {
+    if (selectsRadio == radio) {
+      await _player.pause();
+      selectsRadio = null;
+    } else {
+      await _player.setUrl(radio.url ?? "");
+      _player.play();
+      selectsRadio = radio;
+    }
+    notifyListeners();
+  }
+
+  Radios? selectedRadioForVolume;
+  Future<void> changeVolume(Radios radio) async {
+    if (selectsRadio != radio) return;
+    if (selectedRadioForVolume == radio) {
+      await _player.setVolume(1);
+      selectedRadioForVolume = null;
+    } else {
+      await _player.setVolume(0);
+      selectedRadioForVolume = radio;
+    }
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _player.stop();
+    _player.dispose();
+
+    super.dispose();
   }
 }

@@ -2,6 +2,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:islami_app/core/assets_manager.dart';
 import 'package:islami_app/core/colors_manager.dart';
 import 'package:islami_app/feature/home/radio_tab/provider/radio_provider.dart';
+import 'package:islami_app/feature/home/radio_tab/widgets/radio_card.dart';
 import 'package:islami_app/feature/home/radio_tab/widgets/switch_tab.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -40,10 +41,7 @@ class RadioTab extends StatelessWidget {
                       return Expanded(
                         child: ListView.separated(
                           itemBuilder: (context, index) {
-                            return Container(
-                              padding: EdgeInsets.all(16),
-                              color: ColorsManager.gold,
-                            );
+                            return RadioCard(radio: provider.radios![index]);
                           },
                           separatorBuilder: (context, index) =>
                               SizedBox(height: 16.h),
