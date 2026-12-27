@@ -23,6 +23,7 @@ class RadioProvider extends ChangeNotifier {
 
   RadioProvider() {
     getRadios();
+    getReciters();
   }
 
   void getSelectTab(RadioTabState tab) {
@@ -94,6 +95,47 @@ class RadioProvider extends ChangeNotifier {
     } else {
       await _player.setVolume(0);
       selectedRadioForVolume = radio;
+    }
+    notifyListeners();
+  }
+
+  int _currentSura = 1;
+  String get formattedSuraNumber => _currentSura.toString().padLeft(3, '0');
+
+  Reciters? selectedReciters;
+  Future<void> playReciters(Reciters reciter) async {
+    if (selectedReciters == reciter) {
+      await _player.pause();
+      selectedReciters = null;
+    } else {
+      String url = '${reciter.moshaf?.first?.server}001.mp3';
+      await _player.setUrl(url);
+      _player.play();
+      selectedReciters = reciter;
+    }
+    notifyListeners();
+  }
+
+  Future<void> nextSura(Reciters reciter) async {
+    if (_currentSura < 115) {
+      _currentSura++;
+      await _player.pause();
+      String url = '${reciter.moshaf?.first?.server}$formattedSuraNumber.mp3';
+      await _player.setUrl(url);
+      _player.play();
+      selectedReciters = reciter;
+    }
+    notifyListeners();
+  }
+
+  Future<void> previosSura(Reciters reciter) async {
+    if (_currentSura > 1) {
+      _currentSura--;
+      await _player.pause();
+      String url = '${reciter.moshaf?.first?.server}$formattedSuraNumber.mp3';
+      await _player.setUrl(url);
+      _player.play();
+      selectedReciters = reciter;
     }
     notifyListeners();
   }

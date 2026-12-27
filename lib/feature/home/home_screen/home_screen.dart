@@ -5,7 +5,6 @@ import 'package:islami_app/feature/home/quran_tab/quran_tab.dart';
 import 'package:islami_app/feature/home/radio_tab/provider/radio_provider.dart';
 import 'package:islami_app/feature/home/radio_tab/radio_tab.dart';
 import 'package:islami_app/feature/home/sebha_tab/sebha_tab.dart';
-import 'package:islami_app/feature/home/time_tab/time_tab.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -23,7 +22,6 @@ class _HomeScreenState extends State<HomeScreen> {
     SebhaTab(),
 
     ChangeNotifierProvider(create: (_) => RadioProvider(), child: RadioTab()),
-    TimeTab(),
   ];
 
   int theCurrentIndex = 0;
@@ -64,10 +62,6 @@ class _HomeScreenState extends State<HomeScreen> {
         BottomNavigationBarItem(
           icon: Image.asset(IconsManager.radioIcon),
           label: "Radio",
-        ),
-        BottomNavigationBarItem(
-          icon: Image.asset(IconsManager.timeIcon),
-          label: "Time",
         ),
       ],
       onTap: (index) {

@@ -30,7 +30,6 @@ class RadioCard extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.all(13),
             child: Column(
-              // crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Text(
                   radio?.name ?? "",
