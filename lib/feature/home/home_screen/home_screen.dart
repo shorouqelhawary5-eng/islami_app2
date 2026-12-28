@@ -2,10 +2,11 @@ import 'package:islami_app/core/assets_manager.dart';
 import 'package:islami_app/core/colors_manager.dart';
 import 'package:islami_app/feature/home/hadith_tab/hadith_tab.dart';
 import 'package:islami_app/feature/home/quran_tab/quran_tab.dart';
+import 'package:islami_app/feature/home/radio_tab/provider/radio_provider.dart';
 import 'package:islami_app/feature/home/radio_tab/radio_tab.dart';
 import 'package:islami_app/feature/home/sebha_tab/sebha_tab.dart';
-import 'package:islami_app/feature/home/time_tab/time_tab.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -19,8 +20,8 @@ class _HomeScreenState extends State<HomeScreen> {
     QuranTab(),
     HadithTab(),
     SebhaTab(),
-    RadioTab(),
-    TimeTab(),
+
+    ChangeNotifierProvider(create: (_) => RadioProvider(), child: RadioTab()),
   ];
 
   int theCurrentIndex = 0;
@@ -61,10 +62,6 @@ class _HomeScreenState extends State<HomeScreen> {
         BottomNavigationBarItem(
           icon: Image.asset(IconsManager.radioIcon),
           label: "Radio",
-        ),
-        BottomNavigationBarItem(
-          icon: Image.asset(IconsManager.timeIcon),
-          label: "Time",
         ),
       ],
       onTap: (index) {

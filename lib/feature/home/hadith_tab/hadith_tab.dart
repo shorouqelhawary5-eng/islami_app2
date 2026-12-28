@@ -37,28 +37,30 @@ class _HadithTabState extends State<HadithTab> {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: REdgeInsets.only(top: 20, bottom: 10),
-      child: Column(
-        children: [
-          Image.asset(ImageManager.imageHeader),
-          SizedBox(height: 20.h),
-          Expanded(
-            child: count == 0
-                ? const Center(child: CircularProgressIndicator())
-                : CarouselSlider.builder(
-                    options: CarouselOptions(
-                      height: double.infinity,
-                      viewportFraction: 0.78,
-                      enlargeCenterPage: true,
-                      enlargeFactor: 0.15,
+    return SafeArea(
+      child: Padding(
+        padding: REdgeInsets.only(top: 20, bottom: 10),
+        child: Column(
+          children: [
+            Image.asset(ImageManager.imageHeader),
+            SizedBox(height: 20.h),
+            Expanded(
+              child: count == 0
+                  ? const Center(child: CircularProgressIndicator())
+                  : CarouselSlider.builder(
+                      options: CarouselOptions(
+                        height: double.infinity,
+                        viewportFraction: 0.78,
+                        enlargeCenterPage: true,
+                        enlargeFactor: 0.2,
+                      ),
+                      itemCount: count,
+                      itemBuilder: (context, index, realIndex) =>
+                          HadithCard(index: index + 1),
                     ),
-                    itemCount: count,
-                    itemBuilder: (context, index, realIndex) =>
-                        HadithCard(index: index + 1),
-                  ),
-          ),
-        ],
+            ),
+          ],
+        ),
       ),
     );
   }

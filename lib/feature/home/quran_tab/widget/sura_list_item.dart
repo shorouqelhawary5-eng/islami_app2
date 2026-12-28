@@ -19,7 +19,7 @@ class SuraListItem extends StatelessWidget {
             Text(
               sura.index.toString(),
               style: TextStyle(
-                fontSize: 20.sp,
+                fontSize: 14.sp,
                 fontWeight: FontWeight.w700,
                 color: ColorsManager.white,
               ),

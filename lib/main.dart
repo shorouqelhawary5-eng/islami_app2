@@ -16,6 +16,7 @@ void main() async {
   runApp(
     ChangeNotifierProvider(
       create: (_) => SebhaProvider(),
+
       child: IslamiApp(showOnboarding: !seen),
     ),
   );
