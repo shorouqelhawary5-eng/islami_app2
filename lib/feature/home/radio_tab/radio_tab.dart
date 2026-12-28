@@ -12,37 +12,35 @@ class RadioTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Stack(
-        children: [
-          Image.asset(ImageManager.radioBackground),
-          Padding(
-            padding: REdgeInsets.symmetric(horizontal: 20.w),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Image.asset(ImageManager.imageHeader),
+    return Stack(
+      children: [
+        Image.asset(ImageManager.radioBackground),
+        Padding(
+          padding: REdgeInsets.symmetric(horizontal: 20.w),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Image.asset(ImageManager.imageHeader),
 
-                const SwitchTab(),
+              const SwitchTab(),
 
-                SizedBox(height: 16.h),
+              SizedBox(height: 16.h),
 
-                Consumer<RadioProvider>(
-                  builder: (context, provider, child) {
-                    switch (provider.getSelectedTab) {
-                      case RadioTabState.radio:
-                        return const RadioTabConsumer();
+              Consumer<RadioProvider>(
+                builder: (context, provider, child) {
+                  switch (provider.getSelectedTab) {
+                    case RadioTabState.radio:
+                      return const RadioTabConsumer();
 
-                      case RadioTabState.reciters:
-                        return const RecitersTabConsumer();
-                    }
-                  },
-                ),
-              ],
-            ),
+                    case RadioTabState.reciters:
+                      return const RecitersTabConsumer();
+                  }
+                },
+              ),
+            ],
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

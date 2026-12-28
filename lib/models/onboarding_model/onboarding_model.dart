@@ -17,12 +17,12 @@ class OnboardingModel {
     OnboardingModel(
       index: 0,
       image: ImageManager.onBoarding_1,
-      title: "Welcom in Islami App",
+      title: "Welcome to Islami App",
     ),
     OnboardingModel(
       index: 1,
       image: ImageManager.onBoarding_2,
-      title: "Welcom in Islami App",
+      title: "Welcome to Islami App",
       discrebtion: "We Are Very Excited To Have You In Our Community",
     ),
     OnboardingModel(
@@ -34,7 +34,7 @@ class OnboardingModel {
     OnboardingModel(
       index: 3,
       image: ImageManager.onBoarding_4,
-      title: "Bearish",
+      title: "Tasbeeh",
       discrebtion: "Praise the name of your Lord, the Most High",
     ),
     OnboardingModel(
