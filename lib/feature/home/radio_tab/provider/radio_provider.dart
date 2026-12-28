@@ -20,6 +20,12 @@ class RadioProvider extends ChangeNotifier {
   RadioTabState get getSelectedTab => _selectedTab;
 
   final AudioPlayer _player = AudioPlayer();
+  bool _isDisposed = false;
+
+  @override
+  void notifyListeners() {
+    if (!_isDisposed) super.notifyListeners();
+  }
 
   RadioProvider() {
     getRadios();
@@ -142,6 +148,7 @@ class RadioProvider extends ChangeNotifier {
 
   @override
   void dispose() {
+    _isDisposed = true;
     _player.stop();
     _player.dispose();
 
