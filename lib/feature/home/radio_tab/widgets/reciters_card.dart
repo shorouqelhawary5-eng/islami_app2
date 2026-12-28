@@ -1,4 +1,3 @@
-import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:islami_app/core/assets_manager.dart';
 import 'package:islami_app/core/colors_manager.dart';
@@ -63,8 +62,9 @@ class RecitersCard extends StatelessWidget {
                         ),
                         IconButton(
                           onPressed: () {
-                            if (reciter != null)
+                            if (reciter != null) {
                               provider.playReciters(reciter!);
+                            }
                           },
                           icon: Icon(
                             provider.selectedReciters == reciter

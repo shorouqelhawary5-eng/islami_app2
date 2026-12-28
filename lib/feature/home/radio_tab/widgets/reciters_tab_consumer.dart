@@ -1,4 +1,3 @@
-import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:islami_app/core/colors_manager.dart';
 import 'package:islami_app/feature/home/radio_tab/provider/radio_provider.dart';
@@ -25,6 +24,7 @@ class RecitersTabConsumer extends StatelessWidget {
           case RecitersState.success:
             return Expanded(
               child: ListView.separated(
+                padding: EdgeInsets.zero,
                 itemBuilder: (context, index) {
                   return RecitersCard(reciter: provider.reciters![index]);
                 },

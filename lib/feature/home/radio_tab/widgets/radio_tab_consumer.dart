@@ -23,6 +23,7 @@ class RadioTabConsumer extends StatelessWidget {
           case RadioState.success:
             return Expanded(
               child: ListView.separated(
+                padding: EdgeInsets.zero,
                 itemBuilder: (context, index) {
                   return RadioCard(radio: provider.radios![index]);
                 },
